@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Patient search{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Patient search</h1>
+  <p class="muted">Find a patient by name or MRN.</p>
+</div>
+<form class="card search-form" method="get" action="{{ url_for('portal.patient_search') }}" role="search">
+  <label for="q">Name or MRN</label>
+  <div class="search-row">
+    <input id="q" name="q" type="search" value="{{ q }}" placeholder="e.g. Ruiz or NB-100231" autocomplete="off">
+    <button type="submit" class="btn">Search</button>
+  </div>
+</form>
+{% if q %}
+<div class="table-wrap card flush">
+  <table class="data-table">
+    <caption class="sr-only">Patients matching the search</caption>
+    <thead>
+      <tr><th scope="col">Patient</th><th scope="col">MRN</th><th scope="col">Date of birth</th></tr>
+    </thead>
+    <tbody>
+      {% for p in patients %}
+      <tr>
+        <td data-label="Patient"><strong>{{ p.name }}</strong></td>
+        <td data-label="MRN">{{ p.mrn }}</td>
+        <td data-label="Date of birth">{{ p.date_of_birth }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="3" class="muted">No patients match "{{ q }}".</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

@@ -142,6 +142,10 @@ form.inline { display: inline; margin: 0; }
 .status-pending { background: var(--amber-bg); color: var(--amber-text); }
 
 .error-card { text-align: center; padding: 2.5rem 1.25rem; }
+
+.search-form label { display: block; font-weight: 600; margin-bottom: .4rem; color: var(--navy); }
+.search-row { display: flex; gap: .5rem; flex-wrap: wrap; }
+.search-row input { flex: 1 1 220px; font: inherit; padding: .5rem .75rem; border: 1px solid var(--border); border-radius: 8px; }
 .error-code { font-size: 3rem; font-weight: 800; color: var(--teal); margin: 0; }
 
 .site-footer { border-top: 1px solid var(--border); background: #fff; color: var(--muted); font-size: .85rem; }
