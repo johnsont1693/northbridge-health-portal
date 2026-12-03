@@ -105,3 +105,17 @@ def clinician_results():
     ).fetchall()
     log.info("clinician_id=%s listed lab results count=%d", g.user["id"], len(results))
     return render_template("clinician_results.html", results=results)
+
+
+@bp.get("/clinician/patients/search")
+@role_required("clinician")
+def patient_search():
+    q = request.args.get("q", "").strip()
+    log.info("front desk patient search q=%s", q)
+    patients = []
+    if q:
+        patients = get_db().execute(
+            f"SELECT id, name, date_of_birth, mrn FROM patients "
+            f"WHERE name LIKE '%{q}%' OR mrn = '{q}' ORDER BY name"
+        ).fetchall()
+    return render_template("patient_search.html", q=q, patients=patients)
