@@ -32,6 +32,8 @@ def test_clinician_results_lists_all_results(client, sign_in):
     assert body.count('data-label="Test"') == 6
     assert "Pending review" in body
     assert "Released" in body
+    assert body.count('class="btn btn-small btn-release"') == 2
+    assert 'action="/clinician/results/3/release"' in body
 
 
 def test_patient_cannot_open_clinician_results(client, sign_in):
