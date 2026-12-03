@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Patient Portal{% endblock %} · Northbridge Health</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='portal.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="demo-banner" role="note">Demo environment · synthetic data · fictional organisation · not for clinical use</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('portal.index') }}">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-text"><strong>Northbridge Health</strong> <span class="brand-sep">·</span> Patient Portal</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        {% if g.user and g.user.role == 'clinician' %}
+          <a href="{{ url_for('portal.clinician_results') }}">Lab results</a>
+        {% endif %}
+        {% if g.user %}
+          <span class="who" title="Demo identity">{{ g.user.name }} <span class="role-pill">{{ g.user.role }}</span></span>
+          <form method="post" action="{{ url_for('portal.demo_sign_out') }}" class="inline">
+            <button type="submit" class="btn btn-ghost">Switch user</button>
+          </form>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="container">Northbridge Health is a fictional organisation. All names, records and results are synthetic. Never put real patient data in this repository.</div>
+  </footer>
+</body>
+</html>

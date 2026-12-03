@@ -1,0 +1,27 @@
+import pytest
+
+from app import create_app
+
+
+@pytest.fixture
+def app(tmp_path):
+    return create_app(
+        {
+            "TESTING": True,
+            "SECRET_KEY": "test-only",
+            "DATABASE": str(tmp_path / "test.sqlite"),
+        }
+    )
+
+
+@pytest.fixture
+def client(app):
+    return app.test_client()
+
+
+@pytest.fixture
+def sign_in(client):
+    def _sign_in(identity):
+        return client.post("/demo/sign-in", data={"identity": identity})
+
+    return _sign_in

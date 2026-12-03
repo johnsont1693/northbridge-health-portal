@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Welcome to the Northbridge Health Patient Portal</h1>
+  <p class="lead">View lab results released by your care team. This is a demo build running on synthetic data.</p>
+</section>
+
+{% if g.user %}
+<section class="card current-user" aria-live="polite">
+  <p>Signed in as <strong>{{ g.user.name }}</strong> <span class="role-pill">{{ g.user.role }}</span></p>
+</section>
+{% endif %}
+
+<section class="card" aria-labelledby="demo-signin-title">
+  <div class="card-head">
+    <h2 id="demo-signin-title">Demo sign-in — synthetic users</h2>
+    <p class="muted">Not real authentication. Pick an identity to explore the portal as that person.</p>
+  </div>
+  <div class="identity-grid">
+    {% for p in patients %}
+    <form method="post" action="{{ url_for('portal.demo_sign_in') }}">
+      <input type="hidden" name="identity" value="patient:{{ p.id }}">
+      <button type="submit" class="identity">
+        <span class="avatar" aria-hidden="true">{{ p.name[0] }}</span>
+        <span><strong>{{ p.name }}</strong><span class="muted block">Patient</span></span>
+      </button>
+    </form>
+    {% endfor %}
+    {% for c in clinicians %}
+    <form method="post" action="{{ url_for('portal.demo_sign_in') }}">
+      <input type="hidden" name="identity" value="clinician:{{ c.id }}">
+      <button type="submit" class="identity identity-clinician">
+        <span class="avatar" aria-hidden="true">{{ c.name.split()[-1][0] }}</span>
+        <span><strong>{{ c.name }}</strong><span class="muted block">Clinician · {{ c.specialty }}</span></span>
+      </button>
+    </form>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

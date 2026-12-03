@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Lab results{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Lab results</h1>
+  <p class="muted">All results across your panel. Pending results are not visible to patients.</p>
+</div>
+<div class="table-wrap card flush">
+  <table class="data-table">
+    <caption class="sr-only">Lab results for all patients</caption>
+    <thead>
+      <tr>
+        <th scope="col">Patient</th>
+        <th scope="col">Test</th>
+        <th scope="col">Result</th>
+        <th scope="col">Reference</th>
+        <th scope="col">Collected</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in results %}
+      <tr>
+        <td data-label="Patient"><strong>{{ r.patient_name }}</strong><span class="muted block">{{ r.mrn }}</span></td>
+        <td data-label="Test">{{ r.test_name }}</td>
+        <td data-label="Result">{{ r.value }} {{ r.unit }}</td>
+        <td data-label="Reference">{{ r.reference_range }}</td>
+        <td data-label="Collected">{{ r.collected_at }}</td>
+        <td data-label="Status">
+          {% if r.status == 'released' %}
+            <span class="status status-released">Released</span>
+            <span class="muted block small">{{ r.released_by_name }} · {{ r.released_at }}</span>
+          {% else %}
+            <span class="status status-pending">Pending review</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
