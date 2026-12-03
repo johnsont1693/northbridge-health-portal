@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Audit trail{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Audit trail</h1>
+  <p class="muted">Recorded access to and release of lab results.</p>
+</div>
+<div class="table-wrap card flush">
+  <table class="data-table">
+    <caption class="sr-only">Lab result audit events</caption>
+    <thead>
+      <tr>
+        <th scope="col">Timestamp</th>
+        <th scope="col">Actor</th>
+        <th scope="col">Role</th>
+        <th scope="col">Action</th>
+        <th scope="col">Patient ID</th>
+        <th scope="col">Result ID</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for event in events %}
+      <tr>
+        <td data-label="Timestamp">{{ event.timestamp }}</td>
+        <td data-label="Actor">{{ event.actor_id }}</td>
+        <td data-label="Role">{{ event.actor_role }}</td>
+        <td data-label="Action">{{ event.action }}</td>
+        <td data-label="Patient ID">{{ event.patient_id }}</td>
+        <td data-label="Result ID">{{ event.result_id }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6">No audit events have been recorded.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

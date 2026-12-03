@@ -31,6 +31,16 @@ CREATE TABLE IF NOT EXISTS lab_results (
     released_by INTEGER REFERENCES clinicians(id),
     released_at TEXT
 );
+
+CREATE TABLE IF NOT EXISTS audit_events (
+    id INTEGER PRIMARY KEY,
+    timestamp TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    actor_id INTEGER NOT NULL,
+    actor_role TEXT NOT NULL CHECK (actor_role IN ('patient', 'clinician')),
+    action TEXT NOT NULL,
+    patient_id INTEGER NOT NULL REFERENCES patients(id),
+    result_id INTEGER NOT NULL REFERENCES lab_results(id)
+);
 """
 
 PATIENTS = [

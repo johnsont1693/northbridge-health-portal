@@ -32,6 +32,9 @@
             <span class="muted block small">{{ r.released_by_name }} · {{ r.released_at }}</span>
           {% else %}
             <span class="status status-pending">Pending review</span>
+            <form method="post" action="{{ url_for('portal.release_result', result_id=r.id) }}" class="inline">
+              <button type="submit" class="btn btn-ghost">Release to patient</button>
+            </form>
           {% endif %}
         </td>
       </tr>

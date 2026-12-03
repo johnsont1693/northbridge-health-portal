@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ result.test_name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{{ result.test_name }}</h1>
+  <p class="muted">Released {{ result.released_at }}</p>
+</div>
+<section class="card" aria-label="Released result">
+  <p><strong>Result:</strong> {{ result.value }} {{ result.unit }}</p>
+  <p><strong>Reference range:</strong> {{ result.reference_range }}</p>
+  <p><strong>Collected:</strong> {{ result.collected_at }}</p>
+</section>
+{% endblock %}
