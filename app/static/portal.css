@@ -162,7 +162,6 @@ form.inline { display: inline; margin: 0; }
   .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
   .data-table tr { border-bottom: 1px solid var(--border); padding: .5rem 0; }
   .data-table tbody tr:last-child { border-bottom: none; }
-  .data-table td { border: none; padding: .3rem 1rem; display: grid; grid-template-columns: 7.5rem 1fr; gap: .5rem; }
-  .data-table td::before { content: attr(data-label); font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-  .data-table .release-form { grid-column: 2; }
+  .data-table td { border: none; padding: .3rem 1rem; display: block; }
+  .data-table td::before { content: attr(data-label); display: block; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 }
