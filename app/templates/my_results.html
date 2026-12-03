@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}My results{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>My lab results</h1>
+  {% if pending_count == 1 %}
+    <p class="muted">1 result is awaiting clinician review.</p>
+  {% elif pending_count > 1 %}
+    <p class="muted">{{ pending_count }} results are awaiting clinician review.</p>
+  {% endif %}
+</div>
+{% if results %}
+<div class="table-wrap card flush">
+  <table class="data-table">
+    <caption class="sr-only">Your released lab results</caption>
+    <thead>
+      <tr>
+        <th scope="col">Test</th>
+        <th scope="col">Result</th>
+        <th scope="col">Reference range</th>
+        <th scope="col">Collected</th>
+        <th scope="col">Released</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in results %}
+      <tr>
+        <td data-label="Test"><a href="{{ url_for('portal.my_result_detail', result_id=r.id) }}">{{ r.test_name }}</a></td>
+        <td data-label="Result">{{ r.value }} {{ r.unit }}</td>
+        <td data-label="Reference range">{{ r.reference_range }}</td>
+        <td data-label="Collected">{{ r.collected_at }}</td>
+        <td data-label="Released">{{ r.released_at }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="card">No released results are available yet.</p>
+{% endif %}
+{% endblock %}

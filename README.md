@@ -7,7 +7,9 @@ A small Flask app used to demonstrate an agentic software delivery workflow on G
 ## What it does
 
 - **Demo sign-in — synthetic users:** pick a patient or clinician identity on the home page. This is not real authentication.
-- **Clinician lab results** (`/clinician/results`): all results with their review status.
+- **Patient lab results** (`/my/results`): only the signed-in patient's released results, with pending results represented by a neutral count.
+- **Clinician lab results** (`/clinician/results`): all results with their review status and an action to release pending results.
+- **Clinician audit trail** (`/clinician/audit`): recorded result views and releases.
 
 ## Run locally (Windows / PowerShell)
 

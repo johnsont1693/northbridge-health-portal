@@ -125,6 +125,9 @@ h2 { font-size: 1.2rem; margin: 0 0 .25rem; color: var(--navy); }
 .btn-ghost { background: transparent; color: #e6f4f4; border-color: rgba(255, 255, 255, .35); padding: .3rem .75rem; font-size: .9rem; }
 .btn-ghost:hover, .btn-ghost:focus-visible { background: rgba(255, 255, 255, .1); border-color: #fff; }
 .btn-small { padding: .3rem .7rem; font-size: .85rem; }
+.btn-release { background: var(--teal-dark); border-color: var(--teal-dark); }
+.btn-release:hover, .btn-release:focus-visible { background: var(--navy-2); border-color: var(--navy-2); }
+.btn-release:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
 form.inline { display: inline; margin: 0; }
 
 .notice { border-radius: 10px; padding: .75rem 1rem; margin-bottom: 1rem; background: #eef6fb; border: 1px solid #cfe3f1; }
@@ -159,6 +162,6 @@ form.inline { display: inline; margin: 0; }
   .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
   .data-table tr { border-bottom: 1px solid var(--border); padding: .5rem 0; }
   .data-table tbody tr:last-child { border-bottom: none; }
-  .data-table td { border: none; padding: .3rem 1rem; display: grid; grid-template-columns: 7.5rem 1fr; gap: .5rem; }
-  .data-table td::before { content: attr(data-label); font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .data-table td { border: none; padding: .3rem 1rem; display: block; }
+  .data-table td::before { content: attr(data-label); display: block; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 }
